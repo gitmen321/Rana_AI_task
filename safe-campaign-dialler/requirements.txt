@@ -1,3 +1,7 @@
 fastapi
 uvicorn
 python-multipart
+SQLAlchemy>=2,<3
+psycopg[binary]>=3,<4
+alembic>=1,<2
+pytest>=8,<9

@@ -14,8 +14,10 @@ def include_name(name, type_, parent_names):
 
 
 url = make_url(os.environ["DATABASE_URL"])
-ssl = {"sslmode": "require"} if (url.host or "").endswith(".supabase.com") else {}
-engine = create_engine(url, poolclass=pool.NullPool, connect_args=ssl)
+if url.drivername in {"postgres", "postgresql"}:
+    url = url.set(drivername="postgresql+psycopg")
+ssl = {"sslmode": "require"} if (url.host or "").endswith((".supabase.com", ".supabase.co")) else {}
+engine = create_engine(url, poolclass=pool.NullPool, connect_args=ssl, hide_parameters=True)
 
 with engine.connect() as connection:
     context.configure(
